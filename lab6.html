@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лаб 6</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container mt-4">
+
+    <!-- Товч: Modal нээх -->
+    <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#myModal">
+      Бүртгүүлэх
+    </button>
+
+    <!-- Grid -->
+    <div class="row g-2 mb-4">
+      <div class="col-6 col-md-2">
+        <div class="bg-success p-4"></div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="bg-success p-4"></div>
+      </div>
+      <div class="col-12 col-md-8">
+        <div class="bg-primary p-4"></div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="bg-danger p-4"></div>
+      </div>
+      <div class="col- col-md-6">
+        <div class="bg-danger p-4"></div>
+      </div>
+      <div class="col-6 col-md-12">
+        <div class="bg-secondary p-4"></div>
+      </div>
+    </div>
+
+    <!-- Mobile: зургийн жагсаалт -->
+    <div class="d-md-none mb-4">
+      <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/624718319_1080023230954931_4386277712525775400_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_ohc=a5rp8JPdG2gQ7kNvwHGbz-a&_nc_oc=AdpQuH6CmeXYeBj5sMqnz41y_myFW-npmmyFeH2ybQ10UVCk97-NaqDtoB2JBFrQNHksN8ehBj8It7qW4wR4TxlB&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AGZllJ4GmZ-w9X7ZhyOM4iTMOZFHQ5VPH3T-InjSRxWNA&oe=6A069F0F" class="w-100 mb-2 rounded" alt="image1">
+      <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/598054138_1414265373372430_4375515105319139263_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=9f807c&_nc_ohc=AsVN5pSLDy4Q7kNvwFFgt8D&_nc_oc=AdpPeX7y_oMV2v1VMBEv3Sa1LEiMxUtCjhq6ehm7CPa19FG3WxYa5hztGOzEysZ5UKXgnvbHxHD4_ugzThlQ4i_-&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AEtJ76V1onqHv4NlxfZ78EWOTz3DiM-t1gBcTSQ1RML_Q&oe=6A06C725" class="w-100 mb-2 rounded" alt="image2">
+      <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/670962413_952438630664571_7928592344746552146_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=9f807c&_nc_ohc=2rLkR_JfiWsQ7kNvwFSATUk&_nc_oc=AdoOnglmVp4CYgDxmO2pe6rv6Nlij2qpNyNYkeJDgzYZ8R4LncvoZk4REGmTJe4mpR8ZGGnS_c8YAIIkPtjBbwI1&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AHMxi1ZRTW5WvZd-6t2r_uzCG3wmycEiigFgFMze0DqDw&oe=6A06C739" class="w-100 rounded" alt="image3">
+    </div>
+
+    <!-- Desktop: Carousel -->
+    <div id="myCarousel" class="carousel slide d-none d-md-block" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/624718319_1080023230954931_4386277712525775400_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_ohc=a5rp8JPdG2gQ7kNvwHGbz-a&_nc_oc=AdpQuH6CmeXYeBj5sMqnz41y_myFW-npmmyFeH2ybQ10UVCk97-NaqDtoB2JBFrQNHksN8ehBj8It7qW4wR4TxlB&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AGZllJ4GmZ-w9X7ZhyOM4iTMOZFHQ5VPH3T-InjSRxWNA&oe=6A069F0F" class="d-block w-100" alt="image1">
+        </div>
+        <div class="carousel-item">
+          <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/598054138_1414265373372430_4375515105319139263_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=9f807c&_nc_ohc=AsVN5pSLDy4Q7kNvwFFgt8D&_nc_oc=AdpPeX7y_oMV2v1VMBEv3Sa1LEiMxUtCjhq6ehm7CPa19FG3WxYa5hztGOzEysZ5UKXgnvbHxHD4_ugzThlQ4i_-&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AEtJ76V1onqHv4NlxfZ78EWOTz3DiM-t1gBcTSQ1RML_Q&oe=6A06C725" class="d-block w-100" alt="image2">
+        </div>
+        <div class="carousel-item">
+          <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/670962413_952438630664571_7928592344746552146_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=9f807c&_nc_ohc=2rLkR_JfiWsQ7kNvwFSATUk&_nc_oc=AdoOnglmVp4CYgDxmO2pe6rv6Nlij2qpNyNYkeJDgzYZ8R4LncvoZk4REGmTJe4mpR8ZGGnS_c8YAIIkPtjBbwI1&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AHMxi1ZRTW5WvZd-6t2r_uzCG3wmycEiigFgFMze0DqDw&oe=6A06C739" class="d-block w-100" alt="image3">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="myModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Бүртгүүлэх</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>Нэр</label>
+            <input type="text" class="form-control" placeholder="Нэр оруулах">
+          </div>
+          <div class="mb-3">
+            <label>Овог</label>
+            <input type="text" class="form-control" placeholder="Овог оруулах">
+          </div>
+          <div class="mb-3">
+            <label>И-мэйл</label>
+            <input type="email" class="form-control" placeholder="И-мэйл оруулах">
+          </div>
+          <div class="mb-3">
+            <label>Нууц үг</label>
+            <input type="password" class="form-control" placeholder="Нууц үг оруулах">
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="agree">
+            <label class="form-check-label" for="agree">Нөхцөл зөвшөөрч байна</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Хаах</button>
+          <button class="btn btn-primary">Бүртгүүлэх</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

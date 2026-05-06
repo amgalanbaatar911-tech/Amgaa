@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab 8 - DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #04182c;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    /* --- FORM --- */
+    .form-section h2 {
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .form-section input {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .form-section input:focus {
+      outline: none;
+      border-color: #4a90e2;
+    }
+
+    .form-section button {
+      width: 100%;
+      padding: 12px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .form-section button:hover {
+      background: #357abd;
+    }
+
+    /* --- TABLE --- */
+    .table-section {
+      margin-top: 30px;
+    }
+
+    .table-section h2 {
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #4a90e2;
+      color: white;
+      padding: 10px;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tr:hover td {
+      background: #f9f9f9;
+    }
+
+    .btn-delete {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-delete:hover {
+      background: #c0392b;
+    }
+
+    /* --- ALERT --- */
+    .alert {
+      background: #ffeaa7;
+      border: 1px solid #fdcb6e;
+      color: #6c5a00;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> UFE Оюутан бүртгэл</h1>
+
+  <div class="wrapper">
+
+    <!-- БҮРТГЭХ ХЭСЭГ -->
+    <div class="form-section">
+      <h2>Мэдээлэл оруулах</h2>
+
+      <!-- Алдааны мэдэгдэл -->
+      <div class="alert" id="alertMsg">⚠️ Бүх талбарыг бөглөнө үү!</div>
+
+      <input type="text"   id="inputLastName"  placeholder="Овог . . ." />
+      <input type="text"   id="inputFirstName" placeholder="Нэр . . ." />
+      <input type="number" id="inputAge"       placeholder="Нас . . ." />
+
+      <button onclick="burtgeh()">Бүртгэх</button>
+    </div>
+
+    <!-- ХҮСНЭГТ ХЭСЭГ -->
+    <div class="table-section">
+      <h2>Бүртгэлтэй ОЮУТНУУД</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Овог</th>
+            <th>Нэр</th>
+            <th>Нас</th>
+            <th>Үйлдэл</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Мөрүүд энд нэмэгдэнэ -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+
+    // Мөрийн тоолуур
+    let too = 0;
+
+    // ===============================
+    // БҮРТГЭХ ФУНКЦ
+    // ===============================
+    function burtgeh() {
+
+      // 1. Inputуудын утгыг авна
+      let ovog = document.getElementById("inputLastName").value;
+      let ner  = document.getElementById("inputFirstName").value;
+      let nas  = document.getElementById("inputAge").value;
+
+      // 2. Хоосон эсэхийг шалгана
+      if (ovog == "" || ner == "" || nas == "") {
+        // Алдааны мэдэгдэл харуулна
+        document.getElementById("alertMsg").style.display = "block";
+        return; // Зогсоно
+      }
+
+      // Алдааны мэдэгдэлийг нуuna
+      document.getElementById("alertMsg").style.display = "none";
+
+      // 3. Тоолуур нэмнэ
+      too = too + 1;
+
+      // 4. Шинэ мөр үүсгэнэ
+      let shineMor = document.createElement("tr");
+
+      // 5. Мөрийн агуулгыг оноono
+      shineMor.innerHTML =
+        "<td>" + too + "</td>" +
+        "<td>" + ovog + "</td>" +
+        "<td>" + ner + "</td>" +
+        "<td>" + nas + "</td>" +
+        "<td><button class='btn-delete' onclick='ustgah(this)'>Устгах</button></td>";
+
+      // 6. Хүснэгтэд нэмнэ
+      document.getElementById("tableBody").appendChild(shineMor);
+
+      // 7. Inputуудыг цэвэрлэнэ
+      document.getElementById("inputLastName").value  = "";
+      document.getElementById("inputFirstName").value = "";
+      document.getElementById("inputAge").value       = "";
+    }
+
+
+    // ===============================
+    // УСТГАХ ФУНКЦ
+    // ===============================
+    function ustgah(tovch) {
+
+      // Товчны мөрийг олно (tr)
+      let mor = tovch.parentNode.parentNode;
+
+      // Мөрийг устгана
+      mor.parentNode.removeChild(mor);
+
+      // Дугаарыг дахин тохируулна
+      dugaarTohiruulah();
+    }
+
+
+    // ===============================
+    // ДУГААР ДАХИН ТОХИРУУЛАХ
+    // ===============================
+    function dugaarTohiruulah() {
+      let moruud = document.getElementById("tableBody").getElementsByTagName("tr");
+
+      for (let i = 0; i < moruud.length; i++) {
+        moruud[i].cells[0].innerText = i + 1;
+      }
+
+      // Тоолуурыг шинэчилнэ
+      too = moruud.length;
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Морин Уралдаан - Шагайн Тоглоом</title>
+
+<style>
+  /* =============================================
+     CSS - Хуудасны харагдах байдал (загвар)
+     ============================================= */
+
+  /* Үндсэн body - бүх хуудсыг тохируулна */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #1a2238;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+  }
+
+  /* Гарчиг */
+  h1 {
+    color: #ffc107;
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  /* Ээлжний заагч */
+  #turn {
+    background-color: #ffc107;
+    color: black;
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 10px;
+  }
+
+  /* Тоглогчийн хэсэг */
+  .player-section {
+    margin: 15px 0;
+  }
+
+  /* Тоглогчийн нэр */
+  .player-name {
+    text-align: left;
+    font-size: 16px;
+    color: #ffc107;
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding-left: 10px;
+  }
+
+  /* Уралдааны зам */
+  .track {
+    background-color: #e8d4a0;
+    height: 70px;
+    border: 3px solid #8b6f47;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Морь (эможи) */
+  .horse {
+    position: absolute;
+    font-size: 45px;
+    top: 10px;
+    left: 0;
+    /* Морь ахихад зөөлөн хөдөлгөөн */
+    transition: left 1s;
+  }
+
+  /* Барианы зурвас (төгсгөлийн улаан зураас) */
+  .finish-line {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background-color: red;
+  }
+
+  /* Шагайнуудыг агуулах хэсэг */
+  .shagai-area {
+    margin: 25px 0;
+  }
+
+  /* Шагайн нүүр (хайрцаг) */
+  .shagai {
+    display: inline-block;
+    background-color: #f4e8c1;
+    color: black;
+    width: 100px;
+    height: 100px;
+    margin: 8px;
+    border-radius: 12px;
+    border: 3px solid #8b6f47;
+    font-size: 16px;
+    font-weight: bold;
+    /* Текстийг голд нь байрлуулах */
+    line-height: 100px;
+  }
+
+  /* Орхих товч */
+  #throwButton {
+    background-color: #ffc107;
+    color: black;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #throwButton:hover {
+    background-color: #ffb300;
+  }
+
+  /* Идэвхгүй товч */
+  #throwButton:disabled {
+    background-color: #666;
+    color: #aaa;
+    cursor: not-allowed;
+  }
+
+  /* Үр дүнгийн зурвас */
+  #message {
+    background-color: #2d3a5a;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 600px;
+    font-size: 16px;
+    min-height: 25px;
+  }
+
+  /* Зааварчилгаа */
+  .info {
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+</style>
+
+</head>
+<body>
+
+<!-- =============================================
+     HTML - Хуудасны бүтэц (агуулга)
+     ============================================= -->
+
+<h1>🐎 Морин Уралдаан 🐎</h1>
+
+<!-- Хэн ээлжтэй болохыг харуулна -->
+<div id="turn">Ээлж: Тоглогч 1</div>
+
+<!-- ===== 1-р тоглогчийн зам ===== -->
+<div class="player-section">
+  <div class="player-name">Тоглогч 1</div>
+  <div class="track">
+    <div class="horse" id="horse1">🐎</div>
+    <div class="finish-line"></div>
+  </div>
+</div>
+
+<!-- ===== 2-р тоглогчийн зам ===== -->
+<div class="player-section">
+  <div class="player-name">Тоглогч 2</div>
+  <div class="track">
+    <div class="horse" id="horse2">🐎</div>
+    <div class="finish-line"></div>
+  </div>
+</div>
+
+<!-- ===== 4 ширхэг шагай ===== -->
+<div class="shagai-area">
+  <div class="shagai" id="shagai1">Шагай 1</div>
+  <div class="shagai" id="shagai2">Шагай 2</div>
+  <div class="shagai" id="shagai3">Шагай 3</div>
+  <div class="shagai" id="shagai4">Шагай 4</div>
+</div>
+
+<!-- Үр дүн харуулах талбар -->
+<div id="message">Шагай орхих товч дээр дарна уу!</div>
+
+<!-- Шагай орхих товч -->
+<button id="throwButton">ШАГАЙ ОРХИХ</button>
+
+<!-- Зааварчилгаа -->
+<div class="info">
+  Морь = 4 оноо | Тэмээ = 3 оноо | Хонь = 2 оноо | Ямаа = 1 оноо<br>
+  Эхлээд барианд хүрсэн морь ялна!
+</div>
+
+
+<script>
+  /* =============================================
+     JavaScript - Тоглоомын логик (ажиллах ёс)
+     ============================================= */
+
+
+  // ===== 1. ХУВЬСАГЧИД (variables) =====
+  // Хувьсагч гэдэг нь мэдээлэл хадгалдаг "хайрцаг" юм.
+
+  // Морьдын одоогийн байрлал (хичнээн алхсан)
+  let horse1Position = 0;
+  let horse2Position = 0;
+
+  // Барианы зайн урт (нийт хичнээн алхах вэ)
+  let trackLength = 20;
+
+  // Одоо хэн нь ээлжтэй байгаа? (1 эсвэл 2)
+  let currentPlayer = 1;
+
+  // Тоглоом дууссан уу? (true = тийм, false = үгүй)
+  let gameOver = false;
+
+  // Шагай орхиход гарч болох 4 үр дүн
+  let shagaiNames = ["Морь", "Тэмээ", "Хонь", "Ямаа"];
+
+  // Үр дүн тус бүр хичнээн оноо вэ?
+  let morjPoints = 4;   // Морь = 4 оноо
+  let temeePoints = 3;  // Тэмээ = 3 оноо
+  let honPoints = 2;    // Хонь = 2 оноо
+  let yamaaPoints = 1;  // Ямаа = 1 оноо
+
+
+  // ===== 2. HTML ЭЛЕМЕНТҮҮДИЙГ ОЛОХ =====
+  // document.getElementById() = HTML дээрх id-аар элемент олно
+
+  let horse1 = document.getElementById("horse1");
+  let horse2 = document.getElementById("horse2");
+  let shagai1 = document.getElementById("shagai1");
+  let shagai2 = document.getElementById("shagai2");
+  let shagai3 = document.getElementById("shagai3");
+  let shagai4 = document.getElementById("shagai4");
+  let message = document.getElementById("message");
+  let turn = document.getElementById("turn");
+  let throwButton = document.getElementById("throwButton");
+
+
+  // ===== 3. ШАГАЙ ОРХИХ (нэг шагай) =====
+  // Энэ функц 4 нэрнээс санамсаргүй нэгийг сонгож буцаана
+
+  function rollOneShagai() {
+    // Math.random() = 0-1 хооронд санамсаргүй тоо гаргана
+    // 4-өөр үржүүлээд бүхэл болговол 0,1,2 эсвэл 3 болно
+    let randomNumber = Math.floor(Math.random() * 4);
+
+    // shagaiNames жагсаалтаас тэр индекстэй нэрийг авна
+    return shagaiNames[randomNumber];
+  }
+
+
+  // ===== 4. ШАГАЙН НЭРИЙГ ОНОО БОЛГОХ =====
+  // Жишээ: "Морь" гэсэн үг ороход 4 гэсэн тоог буцаана
+
+  function getPoints(shagaiName) {
+    if (shagaiName === "Морь") {
+      return morjPoints;
+    } else if (shagaiName === "Тэмээ") {
+      return temeePoints;
+    } else if (shagaiName === "Хонь") {
+      return honPoints;
+    } else {
+      return yamaaPoints;
+    }
+  }
+
+
+  // ===== 5. МОРИЙГ ХӨДӨЛГӨХ =====
+  // playerNumber = 1 эсвэл 2, steps = хэдэн алхам ахих
+
+  function moveHorse(playerNumber, steps) {
+    if (playerNumber === 1) {
+      // 1-р морийг хөдөлгөнө
+      horse1Position = horse1Position + steps;
+
+      // Хэрэв 20-оос хэтэрвэл 20 болгож хязгаарлана
+      if (horse1Position > trackLength) {
+        horse1Position = trackLength;
+      }
+
+      // Хувь руу хөрвүүлж CSS-д өгнө (90% нь барианы өмнө)
+      let percent = (horse1Position / trackLength) * 88;
+      horse1.style.left = percent + "%";
+
+    } else {
+      // 2-р морийг хөдөлгөнө
+      horse2Position = horse2Position + steps;
+
+      if (horse2Position > trackLength) {
+        horse2Position = trackLength;
+      }
+
+      let percent = (horse2Position / trackLength) * 88;
+      horse2.style.left = percent + "%";
+    }
+  }
+
+
+  // ===== 6. ҮНДСЭН ФУНКЦ - ШАГАЙ ОРХИХ =====
+  // Товчин дээр дарахад дуудагдана
+
+  function throwShagai() {
+    // Хэрэв тоглоом дууссан бол юу ч хийхгүй
+    if (gameOver === true) {
+      return;
+    }
+
+    // Товчийг түр хааж тарьяна (давхар дарахаас сэргийлж)
+    throwButton.disabled = true;
+
+    // 4 удаа шагай орхино
+    let result1 = rollOneShagai();
+    let result2 = rollOneShagai();
+    let result3 = rollOneShagai();
+    let result4 = rollOneShagai();
+
+    // Үр дүнг шагайнуудад харуулна
+    shagai1.textContent = result1;
+    shagai2.textContent = result2;
+    shagai3.textContent = result3;
+    shagai4.textContent = result4;
+
+    // Нийт оноог тооцоолно
+    let totalPoints = getPoints(result1)
+                    + getPoints(result2)
+                    + getPoints(result3)
+                    + getPoints(result4);
+
+    // 4 онооны тутамд 1 алхам (хэт хурдан байхгүйн тулд)
+    let steps = Math.floor(totalPoints / 4);
+
+    // Хамгийн багадаа 1 алхам ахина
+    if (steps < 1) {
+      steps = 1;
+    }
+
+    // Зурваст үр дүнг бичнэ
+    message.innerHTML = "Тоглогч " + currentPlayer + ": "
+                     + result1 + ", " + result2 + ", " + result3 + ", " + result4
+                     + " = <b>" + totalPoints + " оноо</b> "
+                     + "→ <b>+" + steps + " алхам</b>";
+
+    // Морийг хөдөлгөнө
+    moveHorse(currentPlayer, steps);
+
+    // 1.5 секунд хүлээгээд дараагийн ажиллагааг хийнэ
+    // (Энэ нь морь ахих хөдөлгөөн дуустал хүлээх зориулалттай)
+    setTimeout(nextTurn, 1500);
+  }
+
+
+  function nextTurn() {
+    // 1-р тоглогч ялсан уу?
+    if (horse1Position >= trackLength) {
+      message.innerHTML = "🏆 ТОГЛОГЧ 1 ЯЛЛАА! Баяр хүргэе! 🏆";
+      gameOver = true;
+      return;
+    }
+
+    // 2-р тоглогч ялсан уу?
+    if (horse2Position >= trackLength) {
+      message.innerHTML = "🏆 ТОГЛОГЧ 2 ЯЛЛАА! Баяр хүргэе! 🏆";
+      gameOver = true;
+      return;
+    }
+
+    // Ээлжийг сольно
+    if (currentPlayer === 1) {
+      currentPlayer = 2;
+    } else {
+      currentPlayer = 1;
+    }
+
+    // Дэлгэцэнд ээлжийг шинэчилнэ
+    turn.textContent = "Ээлж: Тоглогч " + currentPlayer;
+
+    // Товчийг дахин идэвхжүүлж тоглоомыг үргэлжлүүлнэ
+    throwButton.disabled = false;
+  }
+
+
+  // ===== 8. ТОВЧИЙГ ФУНКЦТЭЙ ХОЛБОХ =====
+  // "click" гэдэг нь товч дарагдсан үед throwShagai-г дуудна
+
+  throwButton.addEventListener("click", throwShagai);
+
+</script>
+
+</body>
+</html>

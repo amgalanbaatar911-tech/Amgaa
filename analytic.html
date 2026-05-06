@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Analytics — Bootstrap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    .sidebar { width: 220px; min-height: 100vh; flex-shrink: 0; }
+    .sidebar-item.active {
+      background-color: #eff6ff;
+      color: #3b82f6 !important;
+      font-weight: 600;
+      border-left: 3px solid #3b82f6;
+    }
+    /* Stat icon дугуй */
+    .stat-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Browser progress bar */
+    .browser-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+    .browser-name { width: 50px; font-weight: 500; }
+    /* Donut */
+    .donut-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    /* Activity bars */
+    .act-bar { width: 10px; border-radius: 2px 2px 0 0; }
+    /* Sparkline */
+    .sparkline { width: 100%; height: 28px; }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar bg-white border-end py-3">
+    <div class="px-3 pb-3 fw-bold fs-5 border-bottom">⚡ Dashonic</div>
+
+    <div class="px-3 pt-3 text-muted small text-uppercase">Dashboards</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">
+      📊 Sales <span class="badge bg-primary ms-auto">5+</span>
+    </div>
+    <div class="px-3 py-2 small sidebar-item active d-flex gap-2">📈 Analytics</div>
+
+    <div class="px-3 pt-2 text-muted small text-uppercase">Applications</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📅 Calendar</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">
+      💬 Chat <span class="badge bg-danger ms-auto">Hot</span>
+    </div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📋 Kanban Board</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📧 Email</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">👥 Contacts</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📂 Projects</div>
+
+    <div class="px-3 pt-2 text-muted small text-uppercase">Components</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">🎨 UI Elements</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">🧩 Widgets</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="flex-fill d-flex flex-column">
+
+    <!-- TOPBAR -->
+    <div class="bg-white border-bottom px-4 d-flex align-items-center gap-3" style="height:56px;">
+      <button class="btn btn-sm btn-outline-secondary">Components ▾</button>
+      <button class="btn btn-sm btn-outline-secondary">Categories ▾</button>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary">🔍</button>
+        <button class="btn btn-sm btn-outline-secondary">🔔</button>
+        <button class="btn btn-sm btn-outline-secondary">⚙️</button>
+        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+             style="width:34px;height:34px;background:linear-gradient(135deg,#667eea,#764ba2)">KD</div>
+        <div>
+          <div class="fw-semibold small">Kate Dudley</div>
+          <div class="text-muted" style="font-size:11px;">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="flex-fill p-4">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">Analytics</h5>
+        <small class="text-muted">Dashboard › <span class="text-dark">Analytics</span></small>
+      </div>
+
+      <!--
+        ДАШБОАРД GRID:
+        Bootstrap-д row + col ашиглана
+        col-8 → 12-оос 8 багана (зүүн, том)
+        col-4 → 12-оос 4 багана (баруун, жижиг)
+      -->
+      <div class="row g-3 mb-3">
+
+        <!-- Зүүн: График карт -->
+        <div class="col-8">
+          <div class="bg-white rounded shadow-sm p-3 h-100">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <div class="fw-semibold mb-2">Daily Active Users</div>
+                <!-- d-flex gap-4 → мэдээллүүдийг хэвтээ байрлуулна -->
+                <div class="d-flex gap-4 small">
+                  <div>
+                    <div class="text-muted" style="font-size:11px;">Total Visitors</div>
+                    <div class="fw-bold text-primary">18.2k</div>
+                  </div>
+                  <div>
+                    <div class="text-muted" style="font-size:11px;">Sessions</div>
+                    <div class="fw-bold text-primary">3.85k</div>
+                  </div>
+                  <div>
+                    <div class="text-muted" style="font-size:11px;">Bounce Rate</div>
+                    <div class="fw-bold">24.03%</div>
+                  </div>
+                  <div>
+                    <div class="text-muted" style="font-size:11px;">Users</div>
+                    <div class="fw-bold">52k</div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary">Sort By: Yearly ▾</button>
+            </div>
+            <svg width="100%" height="160" viewBox="0 0 600 160">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,120 C40,90 60,35 110,45 C160,55 175,95 225,115 C275,135 295,55 345,65 C395,75 415,100 465,88 C515,76 545,108 600,112 L600,155 L0,155 Z" fill="url(#g)"/>
+              <path d="M0,120 C40,90 60,35 110,45 C160,55 175,95 225,115 C275,135 295,55 345,65 C395,75 415,100 465,88 C515,76 545,108 600,112" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+              <circle cx="110" cy="45"  r="4" fill="#3b82f6"/>
+              <circle cx="225" cy="115" r="4" fill="#3b82f6"/>
+              <circle cx="345" cy="65"  r="4" fill="#3b82f6"/>
+              <circle cx="465" cy="88"  r="4" fill="#3b82f6"/>
+              <text x="0"   y="158" font-size="9" fill="#9ca3af">01 Jan</text>
+              <text x="90"  y="158" font-size="9" fill="#9ca3af">03 Jan</text>
+              <text x="195" y="158" font-size="9" fill="#9ca3af">05 Jan</text>
+              <text x="295" y="158" font-size="9" fill="#9ca3af">07 Jan</text>
+              <text x="395" y="158" font-size="9" fill="#9ca3af">09 Jan</text>
+              <text x="495" y="158" font-size="9" fill="#9ca3af">11 Jan</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Баруун: Stat cards -->
+        <div class="col-4 d-flex flex-direction-column gap-2" style="display:flex!important; flex-direction:column;">
+
+          <!-- 4 stat card -->
+          <div class="bg-white rounded shadow-sm p-3 d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background-color:#dbeafe;">👥</div>
+            <div>
+              <div class="text-muted" style="font-size:11px;">Users</div>
+              <div class="fw-bold small">2.2k</div>
+            </div>
+            <!-- badge-success-subtle гэж байхгүй учир custom хийнэ -->
+            <span class="badge ms-auto" style="background-color:#d1fae5; color:#059669;">1.3% ↑</span>
+          </div>
+
+          <div class="bg-white rounded shadow-sm p-3 d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background-color:#fee2e2;">✕</div>
+            <div>
+              <div class="text-muted" style="font-size:11px;">Sessions</div>
+              <div class="fw-bold small">3.85k</div>
+            </div>
+            <span class="badge ms-auto" style="background-color:#fee2e2; color:#dc2626;">1.2% ↓</span>
+          </div>
+
+          <div class="bg-white rounded shadow-sm p-3 d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background-color:#d1fae5;">⏱</div>
+            <div>
+              <div class="text-muted" style="font-size:11px;">Session Duration</div>
+              <div class="fw-bold small">1 min</div>
+            </div>
+            <span class="badge ms-auto" style="background-color:#d1fae5; color:#059669;">1.1% ↑</span>
+          </div>
+
+          <div class="bg-white rounded shadow-sm p-3 d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background-color:#ede9fe;">↩</div>
+            <div>
+              <div class="text-muted" style="font-size:11px;">Bounce Rate</div>
+              <div class="fw-bold small">24.03%</div>
+            </div>
+            <span class="badge ms-auto" style="background-color:#fee2e2; color:#dc2626;">1.2% ↓</span>
+          </div>
+
+          <!-- User Activity bars -->
+          <div class="bg-white rounded shadow-sm p-3 flex-fill">
+            <div class="fw-semibold mb-2" style="font-size:13px;">User Activity</div>
+            <div class="d-flex gap-2 align-items-end" style="height:55px;">
+              <div class="d-flex gap-1 align-items-end">
+                <div class="act-bar" style="height:30px;background-color:#dbeafe;"></div>
+                <div class="act-bar" style="height:45px;background-color:#3b82f6;"></div>
+              </div>
+              <div class="d-flex gap-1 align-items-end">
+                <div class="act-bar" style="height:20px;background-color:#dbeafe;"></div>
+                <div class="act-bar" style="height:35px;background-color:#3b82f6;"></div>
+              </div>
+              <div class="d-flex gap-1 align-items-end">
+                <div class="act-bar" style="height:40px;background-color:#dbeafe;"></div>
+                <div class="act-bar" style="height:55px;background-color:#3b82f6;"></div>
+              </div>
+              <div class="d-flex gap-1 align-items-end">
+                <div class="act-bar" style="height:25px;background-color:#dbeafe;"></div>
+                <div class="act-bar" style="height:42px;background-color:#3b82f6;"></div>
+              </div>
+              <div class="d-flex gap-1 align-items-end">
+                <div class="act-bar" style="height:48px;background-color:#dbeafe;"></div>
+                <div class="act-bar" style="height:55px;background-color:#3b82f6;"></div>
+              </div>
+              <div class="d-flex gap-1 align-items-end">
+                <div class="act-bar" style="height:35px;background-color:#dbeafe;"></div>
+                <div class="act-bar" style="height:50px;background-color:#3b82f6;"></div>
+              </div>
+            </div>
+            <div class="d-flex gap-3 mt-1" style="font-size:10px; color:#9ca3af;">
+              <span>Jan</span><span>Feb</span><span>Mar</span>
+              <span>Apr</span><span>May</span><span>Jun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /row -->
+
+      <!--
+        Доод 4 карт:
+        row-cols-4 → нэг мөрт 4 багана
+        g-3        → карт хоорондын зай
+      -->
+      <div class="row row-cols-4 g-3">
+
+        <!-- 1. Sparklines -->
+        <div class="col">
+          <div class="bg-white rounded shadow-sm p-3 h-100">
+            <div class="fw-semibold mb-3" style="font-size:13px;">Visitors Overview</div>
+            <div class="text-muted" style="font-size:11px;">New Visitors</div>
+            <div class="fw-bold small">1.2k</div>
+            <svg class="sparkline" viewBox="0 0 80 28">
+              <polyline points="0,25 15,20 30,22 45,15 60,18 80,10" fill="none" stroke="#3b82f6" stroke-width="2"/>
+            </svg>
+            <div class="mt-2 text-muted" style="font-size:11px;">Users</div>
+            <div class="fw-bold small">2.2k</div>
+            <svg class="sparkline" viewBox="0 0 80 28">
+              <polyline points="0,20 15,22 30,15 45,18 60,12 80,16" fill="none" stroke="#10b981" stroke-width="2"/>
+            </svg>
+            <div class="mt-2 text-muted" style="font-size:11px;">Sessions</div>
+            <div class="fw-bold small">3.85k</div>
+            <svg class="sparkline" viewBox="0 0 80 28">
+              <polyline points="0,22 20,18 40,20 60,12 80,15" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. Visitors by Browser — Bootstrap progress ашиглана -->
+        <div class="col">
+          <div class="bg-white rounded shadow-sm p-3 h-100">
+            <div class="fw-semibold mb-3" style="font-size:13px;">Visitors by Browser</div>
+
+            <div class="browser-row">
+              <span>🌐</span>
+              <span class="browser-name">Chrome</span>
+              <!--
+                progress      → Bootstrap progress bar
+                progress-bar  → дотор хэсэг
+                style="width:82%" → хэдэн хувь
+              -->
+              <div class="progress flex-fill" style="height:6px;">
+                <div class="progress-bar bg-primary" style="width:82%;"></div>
+              </div>
+              <span class="text-muted">82%</span>
+            </div>
+
+            <div class="browser-row">
+              <span>🦊</span>
+              <span class="browser-name">Firefox</span>
+              <div class="progress flex-fill" style="height:6px;">
+                <div class="progress-bar" style="width:70%; background-color:#f97316;"></div>
+              </div>
+              <span class="text-muted">70%</span>
+            </div>
+
+            <div class="browser-row">
+              <span>🧭</span>
+              <span class="browser-name">Safari</span>
+              <div class="progress flex-fill" style="height:6px;">
+                <div class="progress-bar" style="width:76%; background-color:#06b6d4;"></div>
+              </div>
+              <span class="text-muted">76%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Visitors Source — SVG Donut -->
+        <div class="col">
+          <div class="bg-white rounded shadow-sm p-3 h-100">
+            <div class="fw-semibold mb-3" style="font-size:13px;">Visitors Source</div>
+            <div class="d-flex align-items-center gap-3">
+              <svg viewBox="0 0 80 80" width="80" height="80">
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#3b82f6" stroke-width="14"
+                        stroke-dasharray="88 88" stroke-dashoffset="0"/>
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#10b981" stroke-width="14"
+                        stroke-dasharray="52 124" stroke-dashoffset="-88"/>
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#f97316" stroke-width="14"
+                        stroke-dasharray="36 140" stroke-dashoffset="-140"/>
+              </svg>
+              <div>
+                <div class="mb-1 small"><span class="donut-dot me-1" style="background:#3b82f6;"></span>Social</div>
+                <div class="mb-1 small"><span class="donut-dot me-1" style="background:#10b981;"></span>Direct</div>
+                <div class="small"><span class="donut-dot me-1" style="background:#f97316;"></span>Others</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Traffic Source -->
+        <div class="col">
+          <div class="bg-white rounded shadow-sm p-3 h-100">
+            <div class="fw-semibold mb-3" style="font-size:13px;">Traffic Source</div>
+
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                   style="width:18px;height:18px;font-size:10px;background-color:#3b82f6;">1</div>
+              <div class="flex-fill">
+                <div class="small fw-medium">www.abc.com</div>
+                <div class="fw-bold small">3.82k</div>
+              </div>
+              <span class="badge" style="background-color:#d1fae5; color:#059669; font-size:10px;">1.2% ↑</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                   style="width:18px;height:18px;font-size:10px;background-color:#10b981;">2</div>
+              <div class="flex-fill">
+                <div class="small fw-medium">www.xyz.com</div>
+                <div class="fw-bold small">3.04k</div>
+              </div>
+              <span class="badge" style="background-color:#d1fae5; color:#059669; font-size:10px;">1.1% ↑</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                   style="width:18px;height:18px;font-size:10px;background-color:#f97316;">3</div>
+              <div class="flex-fill">
+                <div class="small fw-medium">www.abc123.com</div>
+                <div class="fw-bold small">2.64k</div>
+              </div>
+              <span class="badge" style="background-color:#fee2e2; color:#dc2626; font-size:10px;">0.8% ↓</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <!-- /row -->
+
+    </div>
+    <!-- /content -->
+  </div>
+  <!-- /main -->
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

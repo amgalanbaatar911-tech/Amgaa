@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <title>User List — Bootstrap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    .sidebar { width: 220px; min-height: 100vh; flex-shrink: 0; }
+    .sidebar-item.active {
+      background-color: #eff6ff;
+      color: #3b82f6 !important;
+      font-weight: 600;
+      border-left: 3px solid #3b82f6;
+    }
+    .user-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar bg-white border-end py-3">
+    <div class="px-3 pb-3 fw-bold fs-5 border-bottom">⚡ Dashonic</div>
+
+    <div class="px-3 pt-3 text-muted small text-uppercase">Applications</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📧 Email</div>
+    <div class="px-3 py-2 small sidebar-item active d-flex gap-2">👥 Contacts</div>
+    <div class="ps-5 py-1 small text-muted">○ User Grid</div>
+    <div class="ps-5 py-1 small text-primary fw-semibold">● User List</div>
+    <div class="ps-5 py-1 small text-muted">○ User Settings</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">🖼️ Gallery</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📂 Projects</div>
+
+    <div class="px-3 pt-3 text-muted small text-uppercase">Pages</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">🔐 Authentication</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">💰 Pricing</div>
+
+    <div class="px-3 pt-3 text-muted small text-uppercase">Components</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">🎨 UI Elements</div>
+    <div class="px-3 py-2 small text-muted sidebar-item d-flex gap-2">📊 Tables</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="flex-fill d-flex flex-column">
+
+    <!-- TOPBAR -->
+    <div class="bg-white border-bottom px-4 d-flex align-items-center gap-3" style="height:56px;">
+      <button class="btn btn-sm btn-outline-secondary">Components ▾</button>
+      <button class="btn btn-sm btn-outline-secondary">Categories ▾</button>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary">🔍</button>
+        <button class="btn btn-sm btn-outline-secondary">🔔</button>
+        <button class="btn btn-sm btn-outline-secondary">⚙️</button>
+        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+             style="width:34px;height:34px;background:linear-gradient(135deg,#667eea,#764ba2);">KD</div>
+        <div>
+          <div class="fw-semibold small">Kate Dudley</div>
+          <div class="text-muted" style="font-size:11px;">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="flex-fill p-4">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">User List</h5>
+        <small class="text-muted">Contacts › <span class="text-dark">User List</span></small>
+      </div>
+
+      <!-- Хүснэгтийн карт -->
+      <div class="bg-white rounded shadow-sm overflow-hidden">
+
+        <!-- Toolbar -->
+        <div class="d-flex align-items-center gap-2 p-3 border-bottom">
+          <span class="fw-semibold small">Contact List <span class="text-muted fw-normal">(834)</span></span>
+          <div class="ms-auto d-flex gap-2">
+            <button class="btn btn-sm btn-primary">☰</button>
+            <!-- btn-primary → идэвхтэй view товч -->
+            <button class="btn btn-sm btn-outline-secondary">⊞</button>
+            <button class="btn btn-sm btn-primary">+ Add New</button>
+          </div>
+        </div>
+
+        <!--
+          table-hover   → мөр дээр hover хийхэд дэвсгэр өөрчлөгдөнө
+          table-sm      → padding багатай нягт хүснэгт
+          align-middle  → босоо тэгшлэх
+          mb-0          → доод margin: 0
+        -->
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+          <!--
+            table-light → толгой мөрийн дэвсгэр цайвар саарал
+          -->
+            <tr>
+              <th style="width:40px;"><input type="checkbox" class="form-check-input" /></th>
+              <!--
+                form-check-input → Bootstrap checkbox style
+              -->
+              <th class="text-uppercase text-muted small fw-semibold">Name</th>
+              <th class="text-uppercase text-muted small fw-semibold">Position</th>
+              <th class="text-uppercase text-muted small fw-semibold">Email</th>
+              <th class="text-uppercase text-muted small fw-semibold">Tags</th>
+              <th class="text-uppercase text-muted small fw-semibold">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">DR</div>
+                  <span class="fw-medium small">Donald Risher</span>
+                </div>
+              </td>
+              <td class="small">UI/UX Designer</td>
+              <td class="small text-muted">DonaldRisher@Dashonic.com</td>
+              <td>
+                <!--
+                  badge        → жижиг шошго
+                  bg-primary bg-opacity-10 text-primary → цайвар цэнхэр
+                  bg-opacity-10 → 10% тунгалаг болгоно
+                -->
+                <span class="badge bg-primary bg-opacity-10 text-primary">Photoshop</span>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Illustrator</span>
+              </td>
+              <td>
+                <!--
+                  dropdown       → Bootstrap dropdown
+                  dropdown-toggle → товч (гурван цэг)
+                  dropdown-menu  → нуугдсан цэс
+                  data-bs-toggle → Bootstrap JS-д холбоно
+                -->
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                    <li><a class="dropdown-item small" href="#">Another action</a></li>
+                    <li><a class="dropdown-item small" href="#">Something else here</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#f97316,#ef4444)">HB</div>
+                  <span class="fw-medium small">Helen Barron</span>
+                </div>
+              </td>
+              <td class="small">Frontend Developer</td>
+              <td class="small text-muted">HelenBarron@Dashonic.com</td>
+              <td>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Html</span>
+                <span class="badge" style="background-color:#d1fae5; color:#059669;">Css</span>
+                <span class="badge bg-secondary bg-opacity-10 text-secondary">2 + more</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                    <li><a class="dropdown-item small" href="#">Another action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">PT</div>
+                  <span class="fw-medium small">Philip Theroux</span>
+                </div>
+              </td>
+              <td class="small">Backend Developer</td>
+              <td class="small text-muted">PhilipTheroux@Dashonic.com</td>
+              <td>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Php</span>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Java</span>
+                <span class="badge" style="background-color:#fef9c3; color:#ca8a04;">Python</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                    <li><a class="dropdown-item small" href="#">Another action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">JM</div>
+                  <span class="fw-medium small">Justin McClain</span>
+                </div>
+              </td>
+              <td class="small">Full Stack Developer</td>
+              <td class="small text-muted">JustinMcClain@Dashonic.com</td>
+              <td>
+                <span class="badge" style="background-color:#fee2e2; color:#dc2626;">Ruby</span>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Php</span>
+                <span class="badge bg-secondary bg-opacity-10 text-secondary">2 + more</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                    <li><a class="dropdown-item small" href="#">Another action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316)">SC</div>
+                  <span class="fw-medium small">Sharon Carver</span>
+                </div>
+              </td>
+              <td class="small">Frontend Developer</td>
+              <td class="small text-muted">SharonCarver@Dashonic.com</td>
+              <td>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Html</span>
+                <span class="badge" style="background-color:#d1fae5; color:#059669;">Css</span>
+                <span class="badge bg-secondary bg-opacity-10 text-secondary">2 + more</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">JT</div>
+                  <span class="fw-medium small">Jody Tondreau</span>
+                </div>
+              </td>
+              <td class="small">UI/UX Designer</td>
+              <td class="small text-muted">JodyTondreau@Dashonic.com</td>
+              <td>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Photoshop</span>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Illustrator</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">DG</div>
+                  <span class="fw-medium small">Dennis Goulet</span>
+                </div>
+              </td>
+              <td class="small">Graphic Designer</td>
+              <td class="small text-muted">DennisGoulet@Dashonic.com</td>
+              <td>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Photoshop</span>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Illustrator</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">CF</div>
+                  <span class="fw-medium small">Cecelia Farrell</span>
+                </div>
+              </td>
+              <td class="small">Angular Developer</td>
+              <td class="small text-muted">CeceliaFarrell@Dashonic.com</td>
+              <td>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Php</span>
+                <span class="badge" style="background-color:#fef9c3; color:#ca8a04;">Javascript</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#64748b,#475569)">PD</div>
+                  <span class="fw-medium small">Peter Dryer</span>
+                </div>
+              </td>
+              <td class="small">Web Designer</td>
+              <td class="small text-muted">PeterDryer@Dashonic.com</td>
+              <td>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Html</span>
+                <span class="badge" style="background-color:#d1fae5; color:#059669;">Css</span>
+                <span class="badge bg-secondary bg-opacity-10 text-secondary">2 + more</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" class="form-check-input" /></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar" style="background:linear-gradient(135deg,#0ea5e9,#3b82f6)">GM</div>
+                  <span class="fw-medium small">Gerald Moyer</span>
+                </div>
+              </td>
+              <td class="small">Backend Developer</td>
+              <td class="small text-muted">GeraldMoyer@Dashonic.com</td>
+              <td>
+                <span class="badge" style="background-color:#ede9fe; color:#7c3aed;">Php</span>
+                <span class="badge" style="background-color:#fef9c3; color:#ca8a04;">Javascript</span>
+              </td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown">•••</button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item small" href="#">Action</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div class="d-flex align-items-center justify-content-between p-3 border-top">
+          <small class="text-muted">Showing 1 to 10 of 57 entries</small>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item"><a class="page-link" href="#">‹</a></li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item active"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">4</a></li>
+            <li class="page-item"><a class="page-link" href="#">5</a></li>
+            <li class="page-item"><a class="page-link" href="#">›</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
