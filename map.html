@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Газрын зураг</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: "Segoe UI", sans-serif;
+        background: #eef5fb;
+        color: #15324a;
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      .map-frame {
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 16px 36px rgba(21, 50, 74, 0.18);
+      }
+
+      iframe {
+        width: 100%;
+        min-height: 460px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Байршил</h1>
+    <p>Улаанбаатар хотын байршлыг доорх газрын зургаас харна уу.</p>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps?q=Ulaanbaatar&output=embed"
+        title="Ulaanbaatar map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </body>
+</html>
